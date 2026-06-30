@@ -1,0 +1,36 @@
+{
+  "name": "secure-login-system",
+  "version": "1.0.0",
+  "description": "A production-ready Secure Login System built with Node.js, Express, MySQL, bcrypt, sessions, CSRF protection, rate limiting and optional 2FA.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "connect-flash": "^0.1.1",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "csurf": "^1.11.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-ejs-layouts": "^2.5.1",
+    "express-rate-limit": "^7.2.0",
+    "express-session": "^1.18.0",
+    "express-validator": "^7.1.0",
+    "express-mysql-session": "^3.0.3",
+    "helmet": "^7.1.0",
+    "mysql2": "^3.10.0",
+    "nodemailer": "^6.9.13",
+    "qrcode": "^1.5.3",
+    "speakeasy": "^2.0.0",
+    "uuid": "^9.0.1",
+    "xss-clean": "^0.1.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

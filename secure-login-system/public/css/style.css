@@ -1,0 +1,86 @@
+/* public/css/style.css */
+
+:root {
+  --brand-primary: #4f46e5;
+  --brand-dark: #312e81;
+}
+
+body {
+  background: #f5f6fa;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.app-navbar {
+  background: linear-gradient(135deg, var(--brand-dark), var(--brand-primary));
+}
+
+.auth-card {
+  max-width: 460px;
+  margin: 2rem auto;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(49, 46, 129, 0.12);
+}
+
+.auth-card .card-header {
+  background: linear-gradient(135deg, var(--brand-dark), var(--brand-primary));
+  color: #fff;
+  border-radius: 1rem 1rem 0 0 !important;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.btn-brand {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #fff;
+}
+
+.btn-brand:hover {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: #fff;
+}
+
+.hero-section {
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin: 0 auto 1rem;
+}
+
+.dashboard-card {
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.qr-box {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  display: inline-block;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.error-page {
+  text-align: center;
+  padding: 4rem 0;
+}
+
+.error-page h1 {
+  font-size: 6rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+}

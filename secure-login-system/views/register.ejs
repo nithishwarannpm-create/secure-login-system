@@ -1,0 +1,40 @@
+<div class="card auth-card">
+  <div class="card-header">
+    <h4><i class="fa-solid fa-user-plus"></i> Create Account</h4>
+  </div>
+  <div class="card-body p-4">
+    <form action="/register" method="POST" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="mb-3">
+        <label class="form-label" for="fullname">Full Name</label>
+        <input type="text" class="form-control" id="fullname" name="fullname" required minlength="2" maxlength="100" autocomplete="name">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="username">Username</label>
+        <input type="text" class="form-control" id="username" name="username" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9_]+" autocomplete="username">
+        <div class="form-text">Letters, numbers, and underscores only.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="email">Email Address</label>
+        <input type="email" class="form-control" id="email" name="email" required autocomplete="email">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" class="form-control" id="password" name="password" required autocomplete="new-password">
+        <div class="form-text" id="passwordHint">Min 8 characters, with uppercase, lowercase, number & special character.</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="confirmPassword">Confirm Password</label>
+        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required autocomplete="new-password">
+      </div>
+
+      <button type="submit" class="btn btn-brand w-100"><i class="fa-solid fa-user-plus"></i> Register</button>
+    </form>
+    <p class="text-center mt-3 mb-0 small">Already have an account? <a href="/login">Login here</a></p>
+  </div>
+</div>

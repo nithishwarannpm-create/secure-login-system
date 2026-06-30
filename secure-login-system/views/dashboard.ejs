@@ -1,0 +1,74 @@
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card dashboard-card mb-4">
+      <div class="card-body p-4">
+        <h3>Welcome back, <%= user.fullname %> 👋</h3>
+        <p class="text-muted mb-0">Here's a quick overview of your account.</p>
+      </div>
+    </div>
+
+    <div class="card dashboard-card">
+      <div class="card-body p-4">
+        <h5 class="mb-3"><i class="fa-solid fa-clock-rotate-left"></i> Recent Account Activity</h5>
+        <% if (recentActivity && recentActivity.length) { %>
+          <ul class="list-group list-group-flush">
+            <% recentActivity.forEach(function(log) { %>
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>
+                  <strong><%= log.event_type.replace(/_/g, ' ') %></strong>
+                  <br><small class="text-muted">IP: <%= log.ip_address %></small>
+                </span>
+                <small class="text-muted"><%= new Date(log.created_at).toLocaleString() %></small>
+              </li>
+            <% }) %>
+          </ul>
+        <% } else { %>
+          <p class="text-muted small mb-0">No recent activity recorded.</p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card dashboard-card mb-4">
+      <div class="card-body p-4">
+        <h5 class="mb-3"><i class="fa-solid fa-id-card"></i> Account Info</h5>
+        <p class="mb-1"><strong>Name:</strong> <%= user.fullname %></p>
+        <p class="mb-1"><strong>Username:</strong> <%= user.username %></p>
+        <p class="mb-1"><strong>Email:</strong> <%= user.email %></p>
+        <p class="mb-1">
+          <strong>Email Verified:</strong>
+          <% if (user.email_verified) { %>
+            <span class="badge bg-success">Yes</span>
+          <% } else { %>
+            <span class="badge bg-warning text-dark">No</span>
+          <% } %>
+        </p>
+        <p class="mb-0">
+          <strong>2FA Status:</strong>
+          <% if (user.two_factor_enabled) { %>
+            <span class="badge bg-success">Enabled</span>
+          <% } else { %>
+            <span class="badge bg-secondary">Disabled</span>
+          <% } %>
+        </p>
+      </div>
+    </div>
+
+    <div class="card dashboard-card">
+      <div class="card-body p-4">
+        <h5 class="mb-3"><i class="fa-solid fa-mobile-screen-button"></i> Two-Factor Authentication</h5>
+        <% if (user.two_factor_enabled) { %>
+          <p class="text-muted small">2FA is currently protecting your account.</p>
+          <form action="/2fa/disable" method="POST">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="btn btn-outline-danger w-100 btn-sm">Disable 2FA</button>
+          </form>
+        <% } else { %>
+          <p class="text-muted small">Add an extra layer of security using Google Authenticator.</p>
+          <a href="/2fa/setup" class="btn btn-brand w-100 btn-sm">Enable 2FA</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>

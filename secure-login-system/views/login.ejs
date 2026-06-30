@@ -1,0 +1,31 @@
+<div class="card auth-card">
+  <div class="card-header">
+    <h4><i class="fa-solid fa-right-to-bracket"></i> Login</h4>
+  </div>
+  <div class="card-body p-4">
+    <form action="/login" method="POST" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="mb-3">
+        <label class="form-label" for="identifier">Email or Username</label>
+        <input type="text" class="form-control" id="identifier" name="identifier" required autofocus autocomplete="username">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" class="form-control" id="password" name="password" required autocomplete="current-password">
+      </div>
+
+      <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe">
+        <label class="form-check-label" for="rememberMe">Remember me</label>
+      </div>
+
+      <button type="submit" class="btn btn-brand w-100"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+    </form>
+    <div class="d-flex justify-content-between mt-3 small">
+      <a href="/forgot-password">Forgot password?</a>
+      <a href="/register">Create an account</a>
+    </div>
+  </div>
+</div>

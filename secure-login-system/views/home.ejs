@@ -1,0 +1,31 @@
+<div class="hero-section">
+  <h1 class="display-5 fw-bold mb-3"><i class="fa-solid fa-shield-halved text-primary"></i> Secure Login System</h1>
+  <p class="lead text-muted mb-4">
+    A production-ready authentication system built with Node.js, Express, and MySQL —
+    featuring bcrypt hashing, CSRF protection, rate limiting, account lockout, and optional 2FA.
+  </p>
+  <% if (locals.isAuthenticated) { %>
+    <a href="/dashboard" class="btn btn-brand btn-lg px-4"><i class="fa-solid fa-gauge"></i> Go to Dashboard</a>
+  <% } else { %>
+    <a href="/register" class="btn btn-brand btn-lg px-4 me-2"><i class="fa-solid fa-user-plus"></i> Get Started</a>
+    <a href="/login" class="btn btn-outline-secondary btn-lg px-4"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+  <% } %>
+</div>
+
+<div class="row g-4 mt-3">
+  <div class="col-md-4 text-center">
+    <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+    <h5>Bcrypt Hashing</h5>
+    <p class="text-muted small">Passwords are never stored in plain text — hashed with bcrypt and a configurable salt.</p>
+  </div>
+  <div class="col-md-4 text-center">
+    <div class="feature-icon"><i class="fa-solid fa-user-shield"></i></div>
+    <h5>Account Protection</h5>
+    <p class="text-muted small">Rate limiting, automatic account lockout, and audit logging defend against brute force.</p>
+  </div>
+  <div class="col-md-4 text-center">
+    <div class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+    <h5>Optional 2FA</h5>
+    <p class="text-muted small">Add Google Authenticator-based two-factor authentication for an extra layer of security.</p>
+  </div>
+</div>

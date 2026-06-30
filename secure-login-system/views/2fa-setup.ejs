@@ -1,0 +1,25 @@
+<div class="card auth-card" style="max-width: 520px;">
+  <div class="card-header">
+    <h4><i class="fa-solid fa-qrcode"></i> Set Up Two-Factor Authentication</h4>
+  </div>
+  <div class="card-body p-4 text-center">
+    <p class="text-muted small">Scan this QR code with Google Authenticator (or any TOTP app), then enter the 6-digit code to confirm.</p>
+
+    <div class="qr-box mb-3">
+      <img src="<%= qrCodeDataUrl %>" alt="2FA QR Code" width="200" height="200">
+    </div>
+
+    <p class="small text-muted">Can't scan? Enter this code manually:</p>
+    <p><code><%= secret %></code></p>
+
+    <form action="/2fa/setup" method="POST" class="text-start mt-4">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="mb-3">
+        <label class="form-label" for="token">6-Digit Code</label>
+        <input type="text" class="form-control text-center" id="token" name="token" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autofocus>
+      </div>
+      <button type="submit" class="btn btn-brand w-100"><i class="fa-solid fa-check"></i> Confirm & Enable</button>
+    </form>
+    <p class="text-center mt-3 mb-0 small"><a href="/dashboard">Cancel</a></p>
+  </div>
+</div>
